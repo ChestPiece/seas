@@ -1,7 +1,8 @@
 :root{--navy:#1e3a8a;--navy2:#2f4c9a;--blue:#2f6fd1;--amber:#fbbf24}
 body{font-family:"Segoe UI",Arial,sans-serif;background:#f4f6fb;color:#1f2937;font-size:14px}
 a{color:var(--blue)}
-.side{width:220px;background:var(--navy);color:#dbe4f5;flex-shrink:0}
+/* !important: Bootstrap makes .offcanvas-lg transparent on desktop with !important */
+.side{width:220px;background:var(--navy)!important;color:#dbe4f5;flex-shrink:0}
 .side .brand{font-weight:700;font-size:18px;color:#fff;padding:18px 20px;border-bottom:1px solid var(--navy2)}
 .side .brand small{display:block;font-size:11px;font-weight:400;color:#c3d0ec;margin-top:2px}
 .side a,.side button.link{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 20px;color:#dbe4f5;text-decoration:none;font-size:14px}
@@ -23,4 +24,6 @@ a{color:var(--blue)}
 .chart{position:relative;height:200px}
 .login{min-height:100vh;background:linear-gradient(135deg,#1e3a8a,#2f6fd1)}
 :focus-visible{outline:3px solid var(--amber);outline-offset:1px}
-@media(max-width:991.98px){.side{width:260px}.form-control,.form-select{font-size:16px}}
+@media(max-width:991.98px){.side{width:260px!important}.form-control,.form-select{font-size:16px}}
+/* keeps hidden labels inside the scrolling table, so phones do not scroll the whole page */
+.table-responsive{position:relative}
