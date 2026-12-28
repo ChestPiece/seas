@@ -1,8 +1,16 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
+use App\Models\Section;
+use App\Services\AnalysisFailed;
+use App\Services\EngagementService;
 use Illuminate\Support\Facades\Artisan;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+Artisan::command('seas:analyse', function (EngagementService $service) {
+    foreach (Section::with('course', 'semester')->get() as $section) {
+        try {
+            $this->info($section->label().': '.$service->analyse($section)['scored'].' students scored');
+        } catch (AnalysisFailed $e) {
+            $this->error($section->label().': '.$e->getMessage());
+        }
+    }
+})->purpose('Run the engagement analysis for every section');

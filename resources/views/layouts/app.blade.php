@@ -1,11 +1,28 @@
 @php
     $user = auth()->user();
+    // Keep the chosen section while moving between pages.
+    $current = ($section ?? null) instanceof App\Models\Section ? ['section' => $section->id] : [];
     $nav = match ($user->role->value) {
         'admin' => ['Dashboard' => route('admin.dashboard')]
             + collect(['Students', 'Teachers', 'Courses', 'Semesters', 'Sections'])->mapWithKeys(fn ($r) => [$r => route('admin.resource.index', strtolower($r))])->all()
-            + ['User Accounts' => route('admin.resource.index', 'users')],
-        'teacher' => ['Dashboard' => route('teacher.dashboard')],
-        'student' => ['Dashboard' => route('student.dashboard')],
+            + ['User Accounts' => route('admin.resource.index', 'users'), 'Reports' => route('reports')],
+        'teacher' => [
+            'Dashboard' => route('teacher.dashboard', $current),
+            'My Sections' => route('teacher.sections'),
+            'Upload Attendance' => route('teacher.entry', ['attendance'] + $current),
+            'Upload Marks' => route('teacher.entry', ['marks'] + $current),
+            'LMS Activity' => route('teacher.entry', ['lms'] + $current),
+            'Submissions' => route('teacher.entry', ['submissions'] + $current),
+            'Run Engagement Analysis' => route('teacher.analysis', $current),
+            'Reports' => route('reports'),
+        ],
+        'student' => [
+            'Dashboard' => route('student.dashboard', $current),
+            'My Courses' => route('student.courses'),
+            'Attendance' => route('student.attendance', $current),
+            'Assessments' => route('student.assessments', $current),
+            'Suggestions' => route('student.suggestions', $current),
+        ],
     };
 @endphp
 <!doctype html>

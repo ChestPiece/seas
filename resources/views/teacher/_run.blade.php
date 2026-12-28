@@ -1,0 +1,1 @@
+<form method="post" action="{{ route('teacher.analyse', $section) }}" onsubmit="const b=this.querySelector('button');b.disabled=true;b.textContent='Analysing...'">@csrf<button class="btn btn-primary">Run Engagement Analysis</button></form>

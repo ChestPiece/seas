@@ -2,11 +2,17 @@
 
 use App\Http\Controllers\Teacher\AnalysisController;
 use App\Http\Controllers\Teacher\AssessmentController;
+use App\Http\Controllers\Teacher\DashboardController;
 use App\Http\Controllers\Teacher\EntryController;
 use App\Services\ImportService;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/dashboard', 'layouts.app')->name('dashboard');
+Route::controller(DashboardController::class)->group(function () {
+    Route::get('/dashboard', 'index')->name('dashboard');
+    Route::get('/sections', 'sectionList')->name('sections');
+    Route::get('/analysis', 'analysis')->name('analysis');
+    Route::get('/students/{enrollment}', 'student')->name('student');
+});
 
 $types = array_keys(ImportService::TYPES);
 Route::get('/entry/{type}', [EntryController::class, 'show'])->whereIn('type', $types)->name('entry');
