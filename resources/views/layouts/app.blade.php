@@ -1,7 +1,9 @@
 @php
     $user = auth()->user();
     $nav = match ($user->role->value) {
-        'admin' => ['Dashboard' => route('admin.dashboard')],
+        'admin' => ['Dashboard' => route('admin.dashboard')]
+            + collect(['Students', 'Teachers', 'Courses', 'Semesters', 'Sections'])->mapWithKeys(fn ($r) => [$r => route('admin.resource.index', strtolower($r))])->all()
+            + ['User Accounts' => route('admin.resource.index', 'users')],
         'teacher' => ['Dashboard' => route('teacher.dashboard')],
         'student' => ['Dashboard' => route('student.dashboard')],
     };
