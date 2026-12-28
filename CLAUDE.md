@@ -1,6 +1,6 @@
 # SEAS
 
-Haleema Aiman's CS519 final year project: Laravel 13, MariaDB, Bootstrap, and a separate Python scoring module. The proposal is `../Haleema_Aiman_BC250202177_Proposal.pdf`. Setup and use: `docs/GUIDE.md`. State: `docs/progress.md`.
+Haleema Aiman's CS519 final year project: Laravel 13, MariaDB, Bootstrap, and a separate Python scoring module. The proposal is `../Haleema_Aiman_BC250202177_Proposal.pdf`. Run from GitHub: `README.md`. Setup and use: `docs/GUIDE.md`. State: `docs/progress.md`.
 
 ## Layout
 - `app/Http/Controllers/Admin/ResourceController.php`: all admin lists and forms, described in `definition()`

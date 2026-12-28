@@ -58,6 +58,20 @@ foreach (['zip', 'gd', 'pdo_mysql', 'mbstring', 'dom', 'fileinfo', 'openssl'] as
 }
 echo 'PHP '.PHP_VERSION." is ready.\n";
 
+// The handover zip contains vendor/, a copy from GitHub does not.
+if (! is_file('vendor/autoload.php')) {
+    step('Installing PHP packages');
+    echo "This needs internet and a few minutes.\n";
+    $site = 'https://getcomposer.org/download/latest-stable/composer.phar';
+    $problem = 'Composer could not be downloaded. Check the internet connection and run setup.bat again.';
+    must(['curl.exe', '-fsSL', '-o', 'composer.phar', $site], $problem);
+    [, $hash] = run(['curl.exe', '-fsSL', "$site.sha256"], false);
+    if (trim($hash) !== hash_file('sha256', 'composer.phar')) {
+        stop($problem);
+    }
+    must([PHP_BINARY, 'composer.phar', 'install', '--no-dev', '--no-interaction', '--no-progress'], 'The PHP packages could not be installed. Check the internet connection and run setup.bat again.');
+}
+
 step('Checking Python');
 $python = null;
 foreach ([['py', '-3'], ['python']] as $candidate) {

@@ -9,7 +9,7 @@ You need a Windows computer. Internet is needed only during setup. After that, S
 1. Install **XAMPP with PHP 8.3 or newer** from apachefriends.org into `C:\xampp`.
 2. Install **Python 3.12 or newer** from python.org. Tick **Add python.exe to PATH** in the installer.
 3. Open the XAMPP Control Panel and press **Start** next to **MySQL**. Apache is not needed.
-4. Unzip the SEAS folder to a simple place, for example `C:\seas`.
+4. Put the SEAS folder in a simple place, for example `C:\seas`: unzip the handover package, or download the project from GitHub (see `README.md`).
 5. Double-click **setup.bat** and wait for the word DONE.
 6. Double-click **start.bat**. The browser opens http://127.0.0.1:8000. Keep the black window open while you use SEAS.
 
