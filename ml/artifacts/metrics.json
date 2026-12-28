@@ -1,0 +1,56 @@
+{
+  "data": "2000 synthetic records, seed 42. Label = category of rule score plus noise (sd 3.0). Not real students.",
+  "chosen_model": "random_forest",
+  "chosen_settings": {
+    "max_depth": 10,
+    "min_samples_leaf": 1,
+    "n_estimators": 150
+  },
+  "cross_validation_accuracy": {
+    "decision_tree": 0.8512,
+    "random_forest": 0.9012
+  },
+  "test_accuracy": 0.9075,
+  "test_macro_f1": 0.8905,
+  "test_records": 400,
+  "rule_baseline_accuracy": 0.94,
+  "confusion_matrix": {
+    "labels": [
+      "highly_engaged",
+      "moderately_engaged",
+      "low_engaged",
+      "at_risk"
+    ],
+    "rows_true_columns_predicted": [
+      [
+        103,
+        5,
+        0,
+        0
+      ],
+      [
+        1,
+        89,
+        8,
+        0
+      ],
+      [
+        0,
+        10,
+        49,
+        5
+      ],
+      [
+        0,
+        0,
+        8,
+        122
+      ]
+    ]
+  },
+  "kmeans": {
+    "clusters": 4,
+    "silhouette": 0.3231,
+    "adjusted_rand_index_vs_score_bands": 0.6243
+  }
+}

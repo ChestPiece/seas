@@ -1,0 +1,5 @@
+{
+  "weights": {"attendance": 0.25, "lms": 0.20, "assignments": 0.20, "marks": 0.20, "quizzes": 0.15},
+  "weekly_targets": {"logins": 5, "lecture_views": 4, "study_minutes": 180, "activity_count": 10},
+  "submission_points": {"on_time": 100, "resubmitted": 80, "late": 60, "missing": 0}
+}
